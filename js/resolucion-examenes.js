@@ -27,6 +27,8 @@ class ResolucionExamenes extends HTMLElement {
     mostrarExamenesDisponibles() {
         const contenedor = this.querySelector('#lista-examenes-publicos');
         const examenes = obtenerExamenes();
+        // [ASIGNATURAS] Obtener asignaturas para mostrar la categoría del examen
+        // const asignaturas = obtenerAsignaturas();
         contenedor.innerHTML = '';
 
         if (examenes.length === 0) {
@@ -35,6 +37,9 @@ class ResolucionExamenes extends HTMLElement {
         }
 
         examenes.forEach((examen) => {
+            // [ASIGNATURAS] Buscar nombre de la asignatura asociada
+            // const asig = asignaturas.find((a) => a.codigo === examen.asignaturaCodigo);
+            // const nombreAsignatura = asig ? asig.nombre : (examen.asignaturaCodigo || 'Sin asignatura');
             const tarjeta = document.createElement('article');
             tarjeta.className = 'tarjeta-examen';
             tarjeta.innerHTML = `
@@ -43,6 +48,15 @@ class ResolucionExamenes extends HTMLElement {
                 <p><strong>Duración:</strong> ${parseInt(examen.tiempo)} min | <strong>Preguntas:</strong> ${examen.preguntas.length}</p>
                 <button type="button" class="btn-iniciar-examen" data-codigo="${examen.codigo}">Presentar Examen</button>
             `;
+            /* [ASIGNATURAS] Reemplazar el tarjeta.innerHTML anterior por este para mostrar la asignatura en la tarjeta:
+            tarjeta.innerHTML = `
+                <h4>${examen.titulo} (${examen.codigo})</h4>
+                <p><strong>Asignatura:</strong> ${nombreAsignatura}</p>
+                <p>${examen.descripcion}</p>
+                <p><strong>Duración:</strong> ${parseInt(examen.tiempo)} min | <strong>Preguntas:</strong> ${examen.preguntas.length}</p>
+                <button type="button" class="btn-iniciar-examen" data-codigo="${examen.codigo}">Presentar Examen</button>
+            `;
+            */
             contenedor.appendChild(tarjeta);
         });
     }

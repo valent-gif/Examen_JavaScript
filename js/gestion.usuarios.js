@@ -49,6 +49,11 @@ class gestionUsuario extends HTMLElement {
             mostrarVista('examenes');
         });
 
+        // Navegar a la vista de asignaturas
+        this.querySelector('#nav-asignaturas')?.addEventListener('click', () => {
+            mostrarVista('asignaturas');
+        });
+
         this.querySelector('#btn-cerrar-sesion').addEventListener('click', () => {
             cerrarSesion();
             mostrarVista('login');
@@ -121,7 +126,6 @@ class gestionUsuario extends HTMLElement {
             const inputContraseña = this.querySelector('#usuario-contraseña') || this.querySelector('#usuario-password');
             if (inputContraseña) inputContraseña.value = usuario.contraseña || usuario.password || '';
             this.querySelector('#usuario-cargo').value = usuario.cargo;
-
             this.idEditando = usuario.id;
         }
 
@@ -140,5 +144,4 @@ class gestionUsuario extends HTMLElement {
 });
 }
 }
-
 customElements.define('gestion-usuarios', gestionUsuario);

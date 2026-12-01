@@ -10,9 +10,28 @@ class gestionExamenes extends HTMLElement {
         this.codigoEditando = null;
 
         this.configurarPermisos();
+        // [ASIGNATURAS] Cargar las asignaturas en el <select id="examen-asignatura">
+        // this.cargarAsignaturasEnSelect();
         this.mostrarExamenes();
         this.agregarEventos();
     }
+
+    /* [ASIGNATURAS] Llenar el select de asignaturas en el formulario de exámenes
+    cargarAsignaturasEnSelect() {
+        const selectAsignatura = this.querySelector('#examen-asignatura');
+        if (!selectAsignatura) return;
+
+        const asignaturas = obtenerAsignaturas();
+        selectAsignatura.innerHTML = '<option value="">Seleccione una asignatura...</option>';
+
+        asignaturas.forEach((asig) => {
+            const option = document.createElement('option');
+            option.value = asig.codigo;
+            option.textContent = `${asig.nombre} (${asig.codigo})`;
+            selectAsignatura.appendChild(option);
+        });
+    }
+    */
 
     configurarPermisos() {
         const usuarioActivo = typeof obtenerSesion === 'function' ? obtenerSesion() : null;
@@ -43,9 +62,14 @@ class gestionExamenes extends HTMLElement {
     mostrarExamenes() { 
             const tbody = this.querySelector('#tabla-examenes-body');
             const examenes = obtenerExamenes();
+            // [ASIGNATURAS] Obtener asignaturas para mostrar el nombre en la tabla
+            // const asignaturas = obtenerAsignaturas();
             tbody.innerHTML = '';
 
             examenes.forEach((examen) => {
+                // [ASIGNATURAS] Buscar el nombre de la asignatura asociada al examen
+                // const asig = asignaturas.find((a) => a.codigo === examen.asignaturaCodigo);
+                // const nombreAsignatura = asig ? asig.nombre : (examen.asignaturaCodigo || 'Sin asignatura');
                 const fila = document.createElement('tr');
                 fila.innerHTML = `
                 <td>${examen.codigo}</td>
@@ -58,6 +82,20 @@ class gestionExamenes extends HTMLElement {
                 <button type="button" class="btn-eliminar-examen" data-codigo="${examen.codigo}">Eliminar</button>
                 </td>
                 `;
+                /* [ASIGNATURAS] Reemplazar el fila.innerHTML anterior por este para mostrar la columna Asignatura:
+                fila.innerHTML = `
+                <td>${examen.codigo}</td>
+                <td>${examen.titulo}</td>
+                <td>${nombreAsignatura}</td>
+                <td>${examen.tiempo}</td>
+                <td>${examen.porcentajeAprobacion}%</td>
+                <td>${examen.preguntas.length}</td>
+                <td>
+                <button type="button" class="btn-editar-examen" data-codigo="${examen.codigo}">Editar</button>
+                <button type="button" class="btn-eliminar-examen" data-codigo="${examen.codigo}">Eliminar</button>
+                </td>
+                `;
+                */
                 tbody.appendChild(fila);
             });
         }
@@ -76,6 +114,11 @@ class gestionExamenes extends HTMLElement {
         this.querySelector('#nav-examenes').addEventListener('click', () => {
             mostrarVista('examenes');
         });
+
+        // [ASIGNATURAS] Navegar a la vista de asignaturas
+        // this.querySelector('#nav-asignaturas')?.addEventListener('click', () => {
+        //     mostrarVista('asignaturas');
+        // });
 
         this.querySelector('#btn-cerrar-sesion').addEventListener('click', () => {
             cerrarSesion();
@@ -139,6 +182,12 @@ class gestionExamenes extends HTMLElement {
 
             const codigo = this.querySelector('#examen-codigo').value.trim();
             const titulo = this.querySelector('#examen-titulo').value.trim();
+            // [ASIGNATURAS] Capturar la asignatura seleccionada y validarla
+            // const asignaturaCodigo = this.querySelector('#examen-asignatura').value;
+            // if (!asignaturaCodigo) {
+            //     alert('Debes seleccionar una asignatura para el examen.');
+            //     return;
+            // }
             const descripcion = this.querySelector('#examen-descripcion').value.trim();
             const tiempo = Number(this.querySelector('#examen-tiempo').value);
             const porcentajeAprobacion = Number(this.querySelector('#examen-aprobacion').value);
@@ -148,6 +197,8 @@ class gestionExamenes extends HTMLElement {
             const nuevoExamen = {
                 codigo,
                 titulo,
+                // [ASIGNATURAS] Asociar la asignatura al objeto del examen
+                // asignaturaCodigo,
                 descripcion,
                 tiempo,
                 porcentajeAprobacion,
@@ -190,6 +241,8 @@ class gestionExamenes extends HTMLElement {
                 this.querySelector('#examen-codigo').value = examen.codigo;
                 this.querySelector('#examen-codigo').disabled = true;
                 this.querySelector('#examen-titulo').value = examen.titulo;
+                // [ASIGNATURAS] Cargar la asignatura asociada al editar el examen
+                // this.querySelector('#examen-asignatura').value = examen.asignaturaCodigo || '';
                 this.querySelector('#examen-descripcion').value = examen.descripcion;
                 this.querySelector('#examen-tiempo').value = parseInt(examen.tiempo);
                 this.querySelector('#examen-aprobacion').value = parseInt(examen.porcentajeAprobacion);

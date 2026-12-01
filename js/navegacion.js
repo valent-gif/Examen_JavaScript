@@ -36,6 +36,13 @@ function mostrarVista(vista) {
       return;
     }
     contenedor.innerHTML = '<gestion-examenes></gestion-examenes>';
+  // Vista privada para el módulo de Gestión de Asignaturas
+  } else if (vista === 'asignaturas') {
+    if (!usuarioActivo) {
+      mostrarVista('login');
+      return;
+    }
+    contenedor.innerHTML = '<gestion-asignaturas></gestion-asignaturas>';
   }
 }
 

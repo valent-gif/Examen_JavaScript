@@ -550,6 +550,40 @@ gestion-examenes .contenedor {
     font-weight: 800;
 }
 
+
+/*Asignatura*/
+gestion-asignaturas .contenedor {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 2.2rem;
+    align-items: start;
+}
+
+#form-asignatura {
+    background: var(--blanco);
+    padding: 2rem;
+    border-radius: var(--radio-xl);
+    box-shadow: var(--sombra-card);
+    border: 1.5px solid var(--menta-200);
+    border-top: 6px solid var(--turquesa);
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+#form-asignatura h3 {
+    color: var(--teal-800);
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+@media (max-width: 900px) {
+    gestion-asignaturas .contenedor {
+        grid-template-columns: 1fr;
+    }
+}
+
+
 #bloque-preguntas {
     background: var(--lienzo);
     padding: 1.3rem;
@@ -821,6 +855,8 @@ td button {
     gap: 0.8rem;
     margin-bottom: 2rem;
 }
+
+
 
 /* =====================================================================
    ANIMACIONES Y DISEÑO RESPONSIVE

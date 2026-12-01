@@ -7,10 +7,11 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/datos-json.js" defer></script>
     <script src="js/login.js" defer></script>
-    <script src="js/gestion-usuarios.js" defer></script>
+    <script src="js/gestion.usuarios.js" defer></script>
     <script src="js/gestion-examenes.js" defer></script>
     <script src="js/resolucion-examenes.js" defer></script>
     <script src="js/navegacion.js" defer></script>
+    <script src="js/gestion-asignaturas.js" defer></script>
 </head>
 <body>
 
@@ -36,14 +37,14 @@
 </section>
 </template>
 
-
-
 <!--Gestion de usuarios-->
 <template id="tpl-gestion-usuarios">
     <header class="navbar-privada">
         <h2>Acme School - Gestion de Usuarios</h2>
         <nav>
         <button type="button" id="nav-usuarios">Usuarios</button>
+        <!-- Botón de navegación hacia el módulo de Asignaturas -->
+        <button type="button" id="nav-asignaturas">Asignaturas</button>
         <button type="button" id="nav-examenes">Examenes</button>
         <button type="button" id="btn-cerrar-sesion">Cerrar Sesion</button>
     </nav>
@@ -92,6 +93,8 @@
     <h2>Acme School - Gestión de Exámenes</h2>
     <nav>
       <button type="button" id="nav-usuarios">Usuarios</button>
+      <!-- Botón de navegación hacia el módulo de Asignaturas -->
+      <button type="button" id="nav-asignaturas">Asignaturas</button>
       <button type="button" id="nav-examenes">Exámenes</button>
       <button type="button" id="btn-cerrar-sesion">Cerrar sesión</button>
     </nav>
@@ -102,6 +105,16 @@
         <h3>Datos del Examen</h3>
         <input type="text" id="examen-codigo" placeholder="Codigo (ej: EX-01)" required>
         <input type="text" id="examen-titulo" placeholder="Titulo del examen" required>
+
+//Asignaturas
+        <select id="examen-asignatura" required>
+            <option value="">Seleccione una asignatura...</option>
+        </select>
+        <select id="examen-asignatura" required>
+            <option value="">Seleccione una asignatura...</option>
+        </select>
+
+
         <textarea id="examen-descripcion" placeholder="Descripcion breve" required></textarea>
         <input type="number" id="examen-tiempo" placeholder="Tiempo limite (en minutos)" min="1" required>
         <input type="number" id="examen-aprobacion" placeholder="Porcentaje de aprobacion (%)" min="1" max="100" required>
@@ -131,6 +144,8 @@
             <tr>
                 <th>Codigo</th>
                 <th>Titulo</th>
+                <th>Asignatura</th>
+                <th>Asignatura</th>
                 <th>Tiempo</th>
                 <th>Aprobacion</th>
                 <th>Preguntas</th>
@@ -181,6 +196,59 @@
     <button type="button" id="btn-volver-inicio">Volver a la lista de exámenes</button>
 </section>
 </template>
+
+
+<!--ASignaturas-->
+<template id="tpl-gestion-asignaturas">
+    <header class="navbar-privada">
+        <h2>Acme School - Gestión de Asignaturas</h2>
+        <nav>
+            <button type="button" id="nav-usuarios">Usuarios</button>
+            <button type="button" id="nav-asignaturas">Asignaturas</button>
+            <button type="button" id="nav-examenes">Exámenes</button>
+            <button type="button" id="btn-cerrar-sesion">Cerrar sesión</button>
+        </nav>
+    </header>
+
+
+<template id="tpl-gestion-asignaturas">
+    <header class="navbar-privada">
+        <h2>Acme School - Gestión de Asignaturas</h2>
+        <nav>
+            <button type="button" id="nav-usuarios">Usuarios</button>
+            <button type="button" id="nav-asignaturas">Asignaturas</button>
+            <button type="button" id="nav-examenes">Exámenes</button>
+            <button type="button" id="btn-cerrar-sesion">Cerrar sesión</button>
+        </nav>
+    </header>
+
+
+    <section class="contenedor">
+        <form id="form-asignatura">
+            <h3>Datos de la Asignatura</h3>
+            <input type="text" id="asignatura-codigo" placeholder="Código (ej: ASIG-01)" required>
+            <input type="text" id="asignatura-nombre" placeholder="Nombre de la asignatura" required>
+            <textarea id="asignatura-descripcion" placeholder="Descripción breve" required></textarea>
+            <input type="number" id="asignatura-creditos" placeholder="Número de créditos" min="1" required>
+            <button type="submit">Guardar Asignatura</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Créditos</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-asignaturas-body"></tbody>
+        </table>
+    </section>
+</template>
+
+
 
 </body>
 </html>

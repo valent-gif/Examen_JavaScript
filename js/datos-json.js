@@ -18,6 +18,8 @@ const examenesIniciales = [
         tiempo: "30 ",
         porcentajeAprobacion: "70%",
         descripcion: "Evaluacion de fundamentos basicos",
+        // Asociacion de la asignatura inicial por su codigo
+        asignaturaCodigo: "ASIG-01",
         preguntas: [
             {
                id: 1,
@@ -47,9 +49,9 @@ function iniciarDatos () {
                 parsed = lista;
             }
             // Si Sandra sigue guardada en el navegador, actualizarla a Valentina
-            const idxSandra = parsed.findIndex(u => u.email === 'valentina@gmail.com' || u.nombre === 'valentina');
-            if (idxvalentina !== -1) {
-                parsed[idxvalentina] = { ...usuariosIniciales[0] };
+            const idxValentina = parsed.findIndex(u => u.email === 'valentina@gmail.com' || u.nombre === 'valentina');
+            if (idxValentina !== -1) {
+                parsed[idxValentina] = { ...usuariosIniciales[0] };
             }
             localStorage.setItem('usuarios', JSON.stringify(parsed));
         } catch {
@@ -63,6 +65,10 @@ function iniciarDatos () {
     }
     if (localStorage.getItem('resultados') === null) {
         localStorage.setItem('resultados', JSON.stringify([]));
+    }
+    // Asignaturas: inicializar en localStorage si aún no existen
+    if (localStorage.getItem('asignaturas') === null) {
+        localStorage.setItem('asignaturas', JSON.stringify(asignaturasIniciales));
     }
 }
 
@@ -101,6 +107,25 @@ function obtenerResultados () {
 
 function guardarResultados(resultados) {
   localStorage.setItem('resultados', JSON.stringify(resultados));
+}
+
+// Datos iniciales y helpers de localStorage para asignaturas
+const asignaturasIniciales = [
+    {
+        codigo: "ASIG-01",
+        nombre: "Programacion",
+        descripcion: "Fundamentos de programacion y logica",
+        creditos: 3
+    }
+];
+
+function obtenerAsignaturas() {
+    const datos = localStorage.getItem('asignaturas');
+    return datos ? JSON.parse(datos) : [];
+}
+
+function guardarAsignaturas(asignaturas) {
+    localStorage.setItem('asignaturas', JSON.stringify(asignaturas));
 }
 
 iniciarDatos();
