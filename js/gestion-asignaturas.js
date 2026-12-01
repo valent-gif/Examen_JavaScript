@@ -63,4 +63,5 @@ class gestionAsignaturas extends HTMLElement {
             mostrarVista('login');
         });
         
+        
 customElements.define('gestion-asignaturas', gestionAsignaturas);
